@@ -1,33 +1,29 @@
 # Immigration Paralegal Lab
 
-This repository is being updated to reflect a responsive, browser-based web application that runs on both iPads and desktop computers.
+A responsive, browser-based training app foundation for iPad and desktop. It supports a training flow through a dashboard, fictional case library and workspace, research practice, skill progress, and a training completion record.
 
-## Current direction
-
-- Responsive web app, not a native mobile app
-- Tablet-first layout for iPad-sized screens
-- Wide desktop layout for laptops and monitors
-- Touch-friendly controls for tablet use
-- Shared workflows for case review, research, and skill tracking
-
-## Local development
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the app in a browser at `http://localhost:3000`.
+Open `http://localhost:3000` in a browser. Use `npm run build` to create a production build.
 
-## Product intent
+## Current routes
 
-The app is intended to support:
+- `/` — training dashboard
+- `/cases` — fictional case library
+- `/cases/case-001` — case overview
+- `/cases/case-001/workspace` — responsive case workspace
+- `/research` — research practice and notes
+- `/progress` — skill progress overview
+- `/completion` — completion checklist and printable training record
+- `/settings` — workspace preferences
 
-- iPad browsing in portrait and landscape
-- laptop and desktop browsing on wide screens
-- comfortable case review and form completion across device sizes
-- future expansion into case management, research, and evaluation workflows
+The completion record is deliberately an educational record, not a professional credential or a verified assessment of work readiness. The app does not certify licensure, qualification, or authorization to provide legal services. Training is simulated and does not replace attorney supervision.
 
-## Notes
+## Product direction
 
-This repo currently contains the product and training foundation, and the next step is to turn it into a runnable Next.js application with responsive layouts for tablet and desktop use.
+The interface is responsive for iPad portrait/landscape and wide desktop screens, with touch-friendly controls and layouts that reorganize for smaller screens. Current case and progress content is sample data; persistent accounts, saved work, verified evaluations, AI review, and a backend are not implemented yet.
