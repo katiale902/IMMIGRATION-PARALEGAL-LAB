@@ -27,3 +27,7 @@ The completion record is deliberately an educational record, not a professional 
 ## Product direction
 
 The interface is responsive for iPad portrait/landscape and wide desktop screens, with touch-friendly controls and layouts that reorganize for smaller screens. Current case and progress content is sample data; persistent accounts, saved work, verified evaluations, AI review, and a backend are not implemented yet.
+
+## Design standard
+
+See [DESIGN.md](DESIGN.md) for the project-specific visual contract and [portfolio UI/UX workflow](.agents/skills/portfolio-ui-ux/SKILL.md) for interface changes and review.
