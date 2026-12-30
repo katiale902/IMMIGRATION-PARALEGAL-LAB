@@ -1,91 +1,13 @@
 import Link from "next/link";
-import { caseLibrary } from "@/lib/data";
-
-export default function CaseDetailPage({
-  params,
-}: {
-  params: { caseId: string };
-}) {
-  const caseItem = caseLibrary.find((item) => item.id === params.caseId) ?? caseLibrary[0];
-
-  return (
-    <main className="page-layout">
-      <aside className="sidebar">
-        <div className="brand-block">
-          <div className="brand-mark">IP</div>
-          <div>
-            <p className="eyebrow">Training platform</p>
-            <h1>Immigration Paralegal Lab</h1>
-          </div>
-        </div>
-
-        <nav className="nav">
-          <Link className="nav-item" href="/">Dashboard</Link>
-          <Link className="nav-item active" href="/cases">Cases</Link>
-          <Link className="nav-item" href="/research">Research</Link>
-          <Link className="nav-item" href="/progress">Progress</Link>
-          <Link className="nav-item" href="/settings">Settings</Link>
-        </nav>
-        <div className="mini-card">
-          <p className="eyebrow">Selected case</p>
-          <h3>{caseItem.title}</h3>
-          <p>{caseItem.practiceArea}</p>
-        </div>
-      </aside>
-
-      <section className="page-main">
-        <header className="topbar">
-          <div>
-            <p className="eyebrow">Case details</p>
-            <h2>{caseItem.title}</h2>
-          </div>
-          <div className="header-actions">
-            <button className="secondary-button inline-button">Reset</button>
-            <Link className="primary-button" href={`/cases/${caseItem.id}/workspace`}>
-              Start case
-            </Link>
-          </div>
-        </header>
-
-        <div className="content-grid two-column">
-          <div className="panel">
-            <div className="panel-header">
-              <h3>Overview</h3>
-              <span className="chip">{caseItem.difficulty}</span>
-            </div>
-            <p className="body-copy">{caseItem.summary}</p>
-
-            <h4 className="section-title">Learning objectives</h4>
-            <ul className="bullet-list">
-              {caseItem.objectives.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="panel">
-            <div className="panel-header">
-              <h3>Case tasks</h3>
-            </div>
-            <ul className="task-list">
-              {caseItem.tasks.map((task) => (
-                <li key={task}>{task}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="panel">
-          <div className="panel-header">
-            <h3>Client facts</h3>
-          </div>
-          <ul className="fact-list">
-            {caseItem.facts.map((fact) => (
-              <li key={fact}>{fact}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </main>
-  );
+import {notFound} from "next/navigation";
+import LabNav from "@/components/LabNav";
+import {caseLibrary} from "@/lib/data";
+export default function CaseDetailPage({params}:{params:{caseId:string}}){
+  const c=caseLibrary.find(x=>x.id===params.caseId);if(!c)notFound();
+  return <main className="page-layout lab-layout"><LabNav active="/cases"/><section className="page-main mission-home">
+    <Link className="link-button" href="/cases">← Case files</Link>
+    <header className={"case-banner theme-"+c.theme}><p>{c.id.toUpperCase()} · {c.difficulty}</p><h2>{c.title}</h2><p>{c.practiceArea}</p></header>
+    <section className="panel"><h3>Case briefing</h3><p className="body-copy">{c.summary}</p><ul className="bullet-list">{c.objectives.map(o=><li key={o}>{o}</li>)}</ul></section>
+    {c.available?<><section className="panel"><h3>Mission objectives</h3><ul className="task-list">{c.tasks.map(t=><li key={t}>{t}</li>)}</ul></section><Link className="primary-button" href={"/cases/"+c.id+"/workspace"}>Open mission</Link></>:<section className="panel"><h3>Preview only</h3><p>This case is not yet connected to saved assignments. Start Case 001 to practice the full workflow.</p><Link href="/cases/case-001" className="primary-button">Start Case 001</Link></section>}
+  </section></main>
 }

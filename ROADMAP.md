@@ -519,3 +519,16 @@ Do not build everything at once.
 Each phase should produce something functional before the next major phase begins.
 
 The application should be usable early and become more sophisticated over time.
+
+## Current review branch — first playable mission (2026-12-30)
+
+- Implemented: focus-first case desk, shared navigation, color-coded cases,
+  four saved work products for Case 001, optional hints, self-review, local
+  saved progress, and case-specific self-reported printable record.
+- Verified: five state-model unit tests; build blocked by missing installed
+  Next.js; responsive, keyboard, browser and persistence integration checks pending.
+- Next: verify Case 001 in a real browser at desktop/iPad/mobile widths, test
+  reload, storage failure and review invalidation, then integrate more authored
+  cases and separate research/quality-control workflows.
+- Not implemented: authenticating users, cloud backup, AI assessment, external
+  legal research or verified certification.

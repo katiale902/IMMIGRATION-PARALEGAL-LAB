@@ -29,3 +29,16 @@ Use [portfolio UI/UX skill](.agents/skills/portfolio-ui-ux/SKILL.md). The [UI/UX
 ## Taste-informed creative quality
 
 Apply the [portfolio Taste workflow](.agents/skills/portfolio-taste/SKILL.md) to art direction, responsive composition and interface writing. Make fictional case tasks, evidence and learning outcomes easy to navigate on iPad and desktop; avoid invented legal claims. Existing approved tokens and assets remain authoritative; document actual visual verification.
+
+## Accepted focus-first direction (2026-12-30)
+
+The owner approved a color-coded, ADHD-friendly game-inspired training workspace.
+Lead with one recommended mission, estimated focus sessions (5/15/30 minutes),
+progressive hints, pause/resume and clear saved-state feedback. Color-coded cases
+and tasks use warm clay, sage, lilac and amber with explicit text labels; charcoal/
+forest surfaces and the existing typography support a professional workspace.
+No competitive ranking, punitive streaks, artificial competence scores or
+unsolicited timers. Progress reflects saved self-reported work and separate
+self-review; any verified professional assessment is a future feature. Keep
+fictional case evidence distinct from legal advice. Palette and responsive
+composition are implementation proposals subject to browser/owner review.
