@@ -1,61 +1,13 @@
-import Link from "next/link";
-
-export default function SettingsPage() {
-  return (
-    <main className="page-layout">
-      <aside className="sidebar">
-        <div className="brand-block">
-          <div className="brand-mark">IP</div>
-          <div>
-            <p className="eyebrow">Settings</p>
-            <h1>Preferences</h1>
-          </div>
-        </div>
-
-        <nav className="nav">
-          <Link className="nav-item" href="/">Dashboard</Link>
-          <Link className="nav-item" href="/cases">Cases</Link>
-          <Link className="nav-item" href="/research">Research</Link>
-          <Link className="nav-item" href="/progress">Progress</Link>
-          <Link className="nav-item active" href="/settings">Settings</Link>
-        </nav>
-      </aside>
-
-      <section className="page-main">
-        <header className="topbar">
-          <div>
-            <p className="eyebrow">Application</p>
-            <h2>Workspace settings</h2>
-          </div>
-          <button className="primary-button">Save changes</button>
-        </header>
-
-        <div className="content-grid two-column">
-          <div className="panel">
-            <div className="panel-header">
-              <h3>Display</h3>
-            </div>
-            <ul className="settings-list">
-              <li>Responsive layout: enabled</li>
-              <li>iPad mode: optimized</li>
-              <li>Wide desktop layout: enabled</li>
-              <li>Touch targets: large</li>
-            </ul>
-          </div>
-
-          <div className="panel">
-            <div className="panel-header">
-              <h3>Training preferences</h3>
-            </div>
-            <ul className="settings-list">
-              <li>Case difficulty: adaptive</li>
-              <li>AI hints: progressive</li>
-              <li>Privacy mode: private</li>
-              <li>Alerts: weekly summary</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
+"use client";
+import LabNav from "@/components/LabNav";
+import {focusOptions,setFocus} from "@/lib/training";
+import {useTraining} from "@/lib/use-training";
+export default function SettingsPage(){
+  const {state,ready,error,update}=useTraining();
+  return <main className="page-layout lab-layout"><LabNav active="/settings"/><section className="page-main mission-home">
+    <header className="topbar"><div><h2>Workspace settings</h2><p className="body-copy">Choose how you want to practice.</p></div></header>
+    {error&&<p role="alert" className="save-error">{error}</p>}
+    <section className="panel"><h3>Focus preference</h3>{ready?<div className="focus-choices">{focusOptions.map(f=><button type="button" key={f.id} aria-pressed={state.focus===f.id} className={"focus-option focus-"+f.id+(state.focus===f.id?" selected":"")} onClick={()=>update(s=>setFocus(s,f.id))}>{f.label}</button>)}</div>:<p>Saved preference not available yet.</p>}<p className="muted-text">Changes are saved automatically on this browser.</p></section>
+    <section className="panel"><h3>Data and privacy</h3><p className="body-copy">This first version uses unencrypted browser storage. Your saved work is not synchronized, professionally assessed, or linked to an account. Clearing site data can remove your drafts. Use fictional information only.</p><p className="muted-text">No AI provider or cloud database is connected. Export and backup tools are planned.</p></section>
+  </section></main>
 }

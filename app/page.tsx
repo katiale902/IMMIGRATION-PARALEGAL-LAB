@@ -1,132 +1,51 @@
-const stats = [
-  { label: "Cases", value: "12" },
-  { label: "Skills", value: "14" },
-  { label: "Progress", value: "68%" },
-  { label: "Recent review", value: "2h ago" },
-];
+"use client";
+import Link from "next/link";
+import LabNav from "@/components/LabNav";
+import {caseLibrary} from "@/lib/data";
+import {completeCount,focusOptions,nextTask,setFocus,tasks} from "@/lib/training";
+import {useTraining} from "@/lib/use-training";
 
-const quickActions = [
-  "Start case",
-  "Research practice",
-  "View curriculum",
-  "Review skills",
-];
-
-const caseCards = [
-  {
-    title: "Case 001",
-    area: "Family-based adjustment",
-    difficulty: "Beginner",
-    status: "Ready to start",
-  },
-  {
-    title: "Case 004",
-    area: "RFE review",
-    difficulty: "Intermediate",
-    status: "In progress",
-  },
-  {
-    title: "Case 007",
-    area: "Naturalization",
-    difficulty: "Advanced",
-    status: "Needs review",
-  },
-];
-
-export default function HomePage() {
-  return (
-    <main className="page-shell">
-      <aside className="sidebar">
-        <div className="brand-block">
-          <div className="brand-mark">IP</div>
-          <div>
-            <p className="eyebrow">Training platform</p>
-            <h1>Immigration Paralegal Lab</h1>
-          </div>
+export default function HomePage(){
+  const {state,ready,error,update}=useTraining();
+  const count=completeCount(state);
+  const next=nextTask(state);
+  const available=caseLibrary.filter(c=>c.available).length;
+  const focusMinutes=focusOptions.find(f=>f.id===state.focus)!.minutes;
+  return <main className="page-layout lab-layout">
+    <LabNav active="/"/>
+    <section className="page-main mission-home">
+      <header className="topbar"><div><h2>Your case desk</h2><p className="body-copy">Every small step builds a professional habit.</p></div><span className="local-label">Local training</span></header>
+      {error&&<p role="alert" className="save-error">{error}</p>}
+      {!ready?<p role="status">{error?"Training record unavailable.":"Loading your training record…"}</p>:<>
+      <section aria-labelledby="mission-heading" className="mission-hero">
+        <div>
+          <p className="mission-kicker">CASE 001 · Family immigration</p>
+          <h3 id="mission-heading">The Missing Entry Record</h3>
+          <p>{state.reviewed?"Your self-review is complete. Revisit the evidence whenever you want.":next?next.title:"Your four work products are ready for self-review."}</p>
+          {next&&<p className="focus-session">{focusMinutes} min focus session · {next.minutes>focusMinutes?"Start with one small part; save it for next time.":"Work at your own pace; stop when ready."}</p>}
+          <Link className="mission-primary" href={next?"/cases/case-001/workspace?task="+next.id:"/cases/case-001/workspace?task=review"}>{state.reviewed?"Revisit mission":next?(count||tasks.some(t=>state.records[t.id].draft)?"Continue mission":"Start mission"):"Review my work"} <span aria-hidden="true">→</span></Link>
         </div>
-
-        <nav className="nav">
-          <a className="nav-item active" href="#">Dashboard</a>
-          <a className="nav-item" href="#">Cases</a>
-          <a className="nav-item" href="#">Curriculum</a>
-          <a className="nav-item" href="#">Research</a>
-          <a className="nav-item" href="#">Progress</a>
-          <a className="nav-item" href="#">Settings</a>
-        </nav>
-
-        <div className="mini-card">
-          <p className="eyebrow">Current focus</p>
-          <h3>Timeline construction</h3>
-          <p>Build a clean chronology with evidence-backed dates and notes.</p>
-        </div>
-      </aside>
-
-      <section className="main-panel">
-        <header className="topbar">
-          <div>
-            <p className="eyebrow">Welcome back</p>
-            <h2>Training dashboard</h2>
-          </div>
-          <button className="primary-button">Open case</button>
-        </header>
-
-        <div className="stats-grid">
-          {stats.map((item) => (
-            <div key={item.label} className="stat-card">
-              <span>{item.label}</span>
-              <strong>{item.value}</strong>
-            </div>
-          ))}
-        </div>
-
-        <div className="content-grid">
-          <div className="panel large-panel">
-            <div className="panel-header">
-              <h3>Quick actions</h3>
-            </div>
-            <div className="action-grid">
-              {quickActions.map((action) => (
-                <button key={action} className="action-button">
-                  {action}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="panel">
-            <div className="panel-header">
-              <h3>Skills</h3>
-            </div>
-            <ul className="skill-list">
-              <li><span>Issue spotting</span><em>3/4</em></li>
-              <li><span>Document review</span><em>4/4</em></li>
-              <li><span>Legal research</span><em>2/4</em></li>
-              <li><span>Attorney escalation</span><em>3/4</em></li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="panel">
-          <div className="panel-header two-up">
-            <h3>Case library</h3>
-            <button className="link-button">View all</button>
-          </div>
-
-          <div className="case-grid">
-            {caseCards.map((entry) => (
-              <article key={entry.title} className="case-card">
-                <div className="case-topline">
-                  <span>{entry.title}</span>
-                  <span className="chip">{entry.difficulty}</span>
-                </div>
-                <h4>{entry.area}</h4>
-                <p>{entry.status}</p>
-                <button className="secondary-button">Continue</button>
-              </article>
-            ))}
-          </div>
-        </div>
+        <div className="mission-progress"><strong>{count}<span> / {tasks.length}</span></strong><label>Work products complete</label><progress max={tasks.length} value={count} aria-label="Completed practice work products"/></div>
       </section>
-    </main>
-  );
+      <section className="focus-panel panel" aria-labelledby="focus-heading">
+        <h3 id="focus-heading">How much focus do you have?</h3>
+        <div className="focus-choices">{focusOptions.map(f=><button type="button" key={f.id} aria-pressed={state.focus===f.id} className={"focus-option focus-"+f.id+(state.focus===f.id?" selected":"")} onClick={()=>update(s=>setFocus(s,f.id))}>{f.label}</button>)}</div>
+        <p className="muted-text small-copy">Suggestions adapt to your time. You can stop or choose another task whenever you like.</p>
+      </section>
+      <div className="mission-metrics">
+        <div className="stat-card"><span>Self-reviewed missions</span><strong>{state.reviewed?1:0} / {available}</strong></div>
+        <div className="stat-card"><span>Saved drafts</span><strong>{tasks.filter(t=>state.records[t.id].draft.trim()).length}</strong></div>
+        <div className="stat-card"><span>Skill assessment</span><strong>Not assessed</strong></div>
+      </div>
+      </>}
+      <section className="mission-library" aria-labelledby="library-heading">
+        <div className="panel-header"><h3 id="library-heading">Case files</h3><Link className="link-button" href="/cases">Browse all</Link></div>
+        <div className="mission-cards">{caseLibrary.map(c=><article key={c.id} className={"mission-card theme-"+c.theme}>
+          <div className="mission-card-top"><span>{c.id.toUpperCase()}</span><span>{c.difficulty}</span></div>
+          <h4>{c.title}</h4><p>{c.practiceArea}</p><Link href={"/cases/"+c.id} className="mission-card-link">{c.available?"Open case":"Preview case"} <span aria-hidden="true">→</span></Link>
+        </article>)}</div>
+      </section>
+      <div className="lab-links"><Link href="/research">Research practice →</Link><Link href="/progress">My skill journey →</Link><Link href="/completion">Training record →</Link></div>
+    </section>
+  </main>
 }

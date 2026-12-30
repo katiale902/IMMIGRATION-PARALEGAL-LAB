@@ -205,3 +205,80 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .certificate-inner { min-height: 0; height: 100vh; border: 2px solid #d8c49b; }
   .print-button, .certificate-hint { display: none !important; }
 }
+
+/* Focus-first mission workspace: proposed palette approved for this iteration. */
+.lab-layout { --mission-ink:#29382e; --mission-paper:#f6f5ef; background:var(--mission-paper); color:var(--mission-ink); }
+.lab-sidebar { background:#202b25; color:#f5f5e9; }
+.lab-sidebar .brand-mark { background:#e6e9cf; color:#27372a; border-radius:9px; }
+.lab-sidebar .nav-item { background:transparent; color:#e3e9dd; }
+.lab-sidebar .nav-item:hover,.lab-sidebar .nav-item.active { background:#465747; border-color:#85977e; }
+.lab-sidebar .mini-card p:last-child { color:#d1dbcb; }
+.lab-brand-caption { margin:4px 0 0; font-size:12px;color:#bcc9b9; }
+.mission-home { max-width:1360px; }
+.mission-home h3,.mission-home h4 { color:inherit; }
+.mission-home .primary-button { background:#314b36; color:white; }
+.mission-home .secondary-button { background:#303b32; color:white; }
+.mission-home .link-button { color:#34533a; }
+.mission-home .primary-button:disabled { opacity:.5; cursor:not-allowed; box-shadow:none; transform:none; }
+.mission-home :focus-visible,.lab-sidebar :focus-visible { outline:3px solid #ad5b32; outline-offset:3px; }
+.local-label { display:inline-flex; align-items:center; min-height:32px; border:1px solid #c7cfc1; border-radius:8px; padding:6px 10px; color:#485c49; font-size:12px; font-weight:700; background:#eef0e7; }
+.mission-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(160px,.34fr); gap:24px; padding:clamp(20px,4vw,37px); background:#293d30; color:#fffdf3; border-radius:19px; margin-bottom:18px; align-items:center; }
+.mission-kicker { font-size:12px; font-weight:700; color:#d6dfc9; margin:0 0 10px; }
+.mission-hero h3 { font:800 clamp(1.65rem,3vw,2.75rem)/1.12 Manrope,sans-serif; margin:0 0 14px; letter-spacing:-.035em; }
+.mission-hero p:last-of-type { margin:0 0 22px; color:#e1e8d8; line-height:1.5; }
+.mission-primary { display:inline-flex; min-height:46px; padding:12px 16px; gap:20px; align-items:center; border-radius:9px; background:#edf0d9; color:#2c3d2b; text-decoration:none; font-weight:700; }
+.mission-progress { display:flex; flex-direction:column; gap:8px; padding:16px 0; }
+.mission-progress strong { font:800 2.8rem/1 Manrope,sans-serif; }
+.mission-progress strong span { font-size:1.28rem;color:#d5dfcc; }
+.mission-progress label { color:#dce6d8;font-size:13px; }
+.mission-progress progress,.journey-progress { width:100%;height:10px; accent-color:#91b487; }
+.focus-panel h3 { margin:0 0 14px; }
+.focus-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr));gap:9px; }
+.focus-option { border:2px solid transparent; border-radius:9px; padding:12px; min-height:48px; text-align:left; color:#323d32; font-weight:700; cursor:pointer; }
+.focus-low { background:#e6ecd8; }
+.focus-moderate { background:#f4e5b8; }
+.focus-high { background:#ebdcd6; }
+.focus-option.selected { border-color:#314b36; box-shadow:inset 0 0 0 1px #314b36; }
+.focus-option.selected::before { content:"✓ "; }
+.mission-metrics { display:grid;grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:28px; }
+.mission-metrics .stat-card { padding:16px;box-shadow:none;border-color:#dce0d5; }
+.mission-metrics .stat-card strong { font-size:clamp(1.05rem,2.2vw,1.55rem); }
+.mission-cards { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+.theme-family,.task-tone-0 { background:#f0ded4;color:#713b29; }
+.theme-evidence,.task-tone-1 { background:#e0ead7;color:#34553b; }
+.theme-research,.task-tone-2 { background:#e8dcef;color:#604473; }
+.theme-review,.task-tone-3 { background:#f4e5bd;color:#6b501e; }
+.mission-card { display:flex; flex-direction:column; min-width:0; gap:10px; border-radius:12px; padding:18px; border:1px solid rgba(41,56,46,.12); }
+.mission-card h3,.mission-card h4,.mission-card p { margin:0;line-height:1.4; }
+.mission-card h4 { font:700 1.05rem Manrope,sans-serif; }
+.mission-card-top { display:flex; gap:8px; justify-content:space-between; font-size:12px; font-weight:700; flex-wrap:wrap; }
+.mission-card-link { color:inherit; text-decoration:none; display:flex; justify-content:space-between; align-items:center; min-height:44px; font-weight:700; margin-top:auto; }
+.mission-card-link:hover { text-decoration:underline; }
+.library-full .mission-card { padding:22px; }
+.lab-links { display:flex; flex-wrap:wrap; gap:12px 22px; margin-top:24px; }
+.lab-links a { color:#34533a;font-weight:700; padding:10px 0; }
+.case-banner { padding:24px; border-radius:15px; margin:10px 0 20px; }
+.case-banner h2 { font:800 clamp(1.5rem,3vw,2.3rem) Manrope,sans-serif; margin:.4rem 0; }
+.case-banner p { margin:0; }
+.mission-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+.task-tab { min-height:44px; padding:10px 12px; border:2px solid transparent; border-radius:8px; font-weight:700; cursor:pointer; }
+.task-tab[aria-pressed=true] { border-color:#293d30; box-shadow:inset 0 -2px #293d30; }
+.task-review { background:#dbe4d8; color:#344b38; }
+.mission-workspace { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:16px; align-items:start; }
+.task-editor,.evidence-panel { min-width:0; }
+.task-editor h3,.evidence-panel h3 { margin:0 0 12px; }
+.task-editor .panel-header { align-items:start; }
+.hint-button { display:block; min-height:44px; border:0; background:#edf0e4;color:#34533a;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;margin:14px 0; }
+.mission-editor-actions { display:flex; gap:10px; flex-wrap:wrap;margin-top:18px; }
+.evidence-entry { border-top:1px solid #d9ded4;padding:12px 0;overflow-wrap:anywhere; }
+.evidence-entry summary { cursor:pointer;font-weight:700;min-height:32px; }
+.evidence-entry p { color:#49554a;line-height:1.55; }
+.draft-preview { white-space:pre-wrap; }
+.save-error { border:1px solid #ab584b; background:#fce8e4; color:#783b32; padding:12px;border-radius:8px;line-height:1.5; }
+.review-success { background:#dfeadd;padding:12px;border-radius:8px;color:#34533a; }
+.research-steps { line-height:1.7; }
+@media(max-width:760px){ .mission-hero,.mission-workspace { grid-template-columns:1fr; } .mission-progress { padding:0; } .focus-choices { grid-template-columns:1fr; } .mission-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .mission-cards { grid-template-columns:1fr; } .mission-home .topbar{flex-wrap:wrap;} }
+@media(max-width:420px){ .mission-metrics{grid-template-columns:1fr;} .mission-tab{flex-grow:1;} }
+@media(prefers-reduced-motion:reduce){ .lab-layout *, .lab-layout *::before, .lab-layout *::after{ scroll-behavior:auto!important; transition:none!important; animation:none!important; } }
+
+.mission-hero .focus-session { font-size:13px; margin-top:-10px; }
