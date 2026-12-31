@@ -2,6 +2,10 @@
 
 A responsive, browser-based training app foundation for iPad and desktop. It supports a training flow through a dashboard, fictional case library and workspace, research practice, skill progress, and a training completion record.
 
+**Want to help?** [Review fictional training scenarios or focus-friendly navigation](https://github.com/katiale902/IMMIGRATION-PARALEGAL-LAB/issues/4). Feedback on the learning experience is welcome; do not share client records or personal immigration information.
+
+[More projects by Katia](https://github.com/katiale902)
+
 ## Run locally
 
 ```bash
